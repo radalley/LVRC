@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Community Events - Lakeview Run Club</title>
+<meta name="description" content="Find Chicago races and volunteer opportunities - built for the Lakeview Run Club community.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<div class="announce">
+  <div class="wrap">
+    <span class="tag">Update</span>
+    <span>Tuesday runs meet at Nettelhorst Elementary, 3252 N Broadway, 6:30 AM. Saturday run details are coming soon.</span>
+    <a href="blog.html" class="more">All updates -></a>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap">
+    <a href="index.html" class="brand">
+      <svg class="mark" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="30" cy="30" r="28" fill="#3FB6E8"/>
+        <path d="M10,36 Q20,30 30,36 T50,36" stroke="#FFFFFF" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+        <path d="M10,44 Q20,38 30,44 T50,44" stroke="#FFFFFF" stroke-width="3.5" fill="none" stroke-linecap="round" opacity="0.7"/>
+        <circle cx="30" cy="24" r="9" fill="#C8102E"/>
+      </svg>
+      Lakeview <span class="city">Run Club</span>
+    </a>
+    <button class="nav-toggle" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
+    <nav class="primary">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="schedule.html">Schedule</a>
+      <a href="events.html" class="active">Events</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="blog.html">News</a>
+      <a href="merch.html">Merch</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<section class="block" style="padding-bottom:0;">
+  <div class="wrap">
+    <p class="eyebrow">
+      <svg class="star" viewBox="0 0 24 24" fill="#C8102E" xmlns="http://www.w3.org/2000/svg"><polygon points="12,1 21.5,17.5 2.5,17.5"/><polygon points="12,23 2.5,6.5 21.5,6.5"/></svg>
+      Community events
+    </p>
+    <h1 style="max-width:18ch;">Find races &amp; volunteer days across Chicago.</h1>
+    <p class="lead" style="font-size:1.05rem; max-width:62ch;">One place to see what's happening beyond our weekly runs: local races to sign up for, and volunteer opportunities to give back to the city alongside other club members.</p>
+    <div class="tracker-summary" aria-label="Event tracker summary">
+      <div><span id="trackerEventCount">0</span><small>Tracked events</small></div>
+      <div><span id="trackerSourceCount">0</span><small>Hunt sources</small></div>
+      <div><span id="trackerWindow">Next 6 months</span><small>Rolling window</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" style="padding-top:0;">
+  <div class="wrap">
+    <div class="event-toolbar">
+      <input type="text" class="event-search" id="eventSearch" placeholder="Search events by name, tag, or neighborhood...">
+      <div class="filter-pills" id="eventFilters">
+        <button type="button" class="active" data-filter="all">All</button>
+        <button type="button" data-filter="race">Races</button>
+        <button type="button" data-filter="volunteer">Volunteer</button>
+        <button type="button" data-filter="verified">Verified</button>
+        <button type="button" data-filter="needs-review">Needs review</button>
+      </div>
+    </div>
+
+    <div id="eventList"></div>
+    <p class="event-empty" id="eventEmpty">No tracked events match that search. Try a different keyword or filter.</p>
+  </div>
+</section>
+
+<section class="block alt">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">
+        <svg class="star" viewBox="0 0 24 24" fill="#C8102E" xmlns="http://www.w3.org/2000/svg"><polygon points="12,1 21.5,17.5 2.5,17.5"/><polygon points="12,23 2.5,6.5 21.5,6.5"/></svg>
+        Hunt board
+      </p>
+      <h2>Sources we check</h2>
+      <p>These are the calendars and listing sites to review for new races and volunteer days. Add promising finds to <code>assets/events-data.js</code>, mark them as candidate, then promote them once the details are confirmed.</p>
+    </div>
+    <div class="tracker-rules" id="trackerRules"></div>
+    <div class="source-grid" id="sourceGrid"></div>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="brand">
+          <svg class="mark" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="30" cy="30" r="28" fill="#3FB6E8"/>
+            <path d="M10,36 Q20,30 30,36 T50,36" stroke="#FFFFFF" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+            <circle cx="30" cy="24" r="9" fill="#C8102E"/>
+          </svg>
+          Lakeview Run Club
+        </div>
+        <p style="max-width:34ch;">A lakefront run club for every pace, every week, rain or shine - based in Lakeview, Chicago.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="schedule.html">Schedule</a></li>
+          <li><a href="events.html">Events</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="blog.html">News &amp; updates</a></li>
+          <li><a href="merch.html">Merch</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Club</h4>
+        <ul>
+          <li><a href="about.html">About us</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Follow along</h4>
+        <div class="social-row">
+          <a href="https://instagram.com/lakeviewrunclub" target="_blank" rel="noopener" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
+          <a href="https://strava.app.link/vZI6VzlKo4b" target="_blank" rel="noopener" aria-label="Strava"><svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M13 2L6 14h4l-2 8 9-13h-4l3-7z"/></svg></a><a href="https://www.facebook.com/groups/lakeviewrunclub" target="_blank" rel="noopener" aria-label="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M14 9h3V5h-3c-2.2 0-4 1.8-4 4v2H7v4h3v7h4v-7h3l1-4h-4V9c0-.6.4-1 1-1z"/></svg></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>(c) 2026 Lakeview Run Club. Chicago, IL.</span>
+      <span>Nettelhorst Elementary, Lakefront Trail</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/events-data.js"></script>
+<script src="assets/main.js"></script>
+</body>
+</html>

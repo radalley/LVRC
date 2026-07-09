@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Schedule — Lakeview Run Club</title>
+<meta name="description" content="This week's group runs, meet times, and pace groups for Lakeview Run Club.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<div class="announce">
+  <div class="wrap">
+    <span class="tag">Update</span>
+    <span>Tuesday runs meet at Nettelhorst Elementary, 3252 N Broadway, 6:30 AM. Saturday run details are coming soon.</span>
+    <a href="blog.html" class="more">All updates →</a>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap">
+    <a href="index.html" class="brand">
+      <svg class="mark" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="30" cy="30" r="28" fill="#3FB6E8"/>
+        <path d="M10,36 Q20,30 30,36 T50,36" stroke="#FFFFFF" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+        <path d="M10,44 Q20,38 30,44 T50,44" stroke="#FFFFFF" stroke-width="3.5" fill="none" stroke-linecap="round" opacity="0.7"/>
+        <circle cx="30" cy="24" r="9" fill="#C8102E"/>
+      </svg>
+      Lakeview <span class="city">Run Club</span>
+    </a>
+    <button class="nav-toggle" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
+    <nav class="primary">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="schedule.html" class="active">Schedule</a>
+      <a href="events.html">Events</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="blog.html">News</a>
+      <a href="merch.html">Merch</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<section class="block" style="padding-bottom:0;">
+  <div class="wrap">
+    <p class="eyebrow">
+      <svg class="star" viewBox="0 0 24 24" fill="#C8102E" xmlns="http://www.w3.org/2000/svg"><polygon points="12,1 21.5,17.5 2.5,17.5"/><polygon points="12,23 2.5,6.5 21.5,6.5"/></svg>
+      Weekly schedule
+    </p>
+    <h1 style="max-width:16ch;">Two runs a week. Same spot, every time.</h1>
+    <p class="lead" style="font-size:1.05rem; max-width:60ch;">Check here before you head out — any cancellations, reroutes, or time changes get posted to this page first, and to the news feed.</p>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2 style="font-size:1.3rem; margin-bottom:18px;">Weekly runs</h2>
+
+    <div class="run-row">
+      <div class="run-day">TUE<span>Weekly</span></div>
+      <div class="run-info">
+        <h3>Tuesday Group Run</h3>
+        <div class="run-meta"><span class="pace-tag">All paces</span><span>6:30 AM</span><span>Meet: Nettelhorst Elementary, 3252 N Broadway, Chicago</span></div>
+      </div>
+      <div class="run-status on">Confirmed</div>
+    </div>
+
+    <div class="run-row">
+      <div class="run-day">SAT<span>Weekly</span></div>
+      <div class="run-info">
+        <h3>Saturday Group Run</h3>
+        <div class="run-meta"><span class="pace-tag">All paces</span><span>Time &amp; meet spot — TBD</span></div>
+      </div>
+      <div class="run-status changed">Details coming soon</div>
+    </div>
+
+    <p style="margin-top:18px; font-size:0.85rem; color:var(--ink-soft);">Placeholder note for review: Saturday run time and meet spot need to be confirmed before this goes live.</p>
+
+    <div class="run-row" style="border-top:1px solid var(--border); margin-top:8px;">
+      <div class="run-day" style="color:var(--red);">★</div>
+      <div class="run-info">
+        <h3>Post-run at Roscoe's</h3>
+        <div class="run-meta"><span class="pace-tag">Every run</span><span>Roscoe's Tavern, 3356 N Halsted St</span><span>$3 Modelos · $5 burgers · $5 Lagunitas IPA</span></div>
+      </div>
+      <div class="run-status on">Always</div>
+    </div>
+  </div>
+</section>
+
+<section class="block alt">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">
+        <svg class="star" viewBox="0 0 24 24" fill="#C8102E" xmlns="http://www.w3.org/2000/svg"><polygon points="12,1 21.5,17.5 2.5,17.5"/><polygon points="12,23 2.5,6.5 21.5,6.5"/></svg>
+        From Strava
+      </p>
+      <h2>The Tuesday route</h2>
+      <p style="font-size:0.85rem; color:var(--ink-soft);">Pulled from a recent group run on Strava — actual distance and route can vary week to week.</p>
+    </div>
+    <div id="routeMap" style="height:420px; border-radius:var(--radius); border:1px solid var(--border);"></div>
+  </div>
+</section>
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="assets/route-tuesday.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    var mapEl = document.getElementById('routeMap');
+    if (!mapEl || typeof L === 'undefined' || typeof tuesdayRoute === 'undefined') return;
+    var map = L.map('routeMap');
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; OpenStreetMap contributors',
+      maxZoom: 19
+    }).addTo(map);
+    var line = L.polyline(tuesdayRoute, { color: '#C8102E', weight: 4 }).addTo(map);
+    map.fitBounds(line.getBounds(), { padding: [24, 24] });
+    L.circleMarker(tuesdayRoute[0], { radius: 7, color: '#0E3F5C', fillColor: '#3FB6E8', fillOpacity: 1, weight: 2 })
+      .addTo(map).bindPopup('Start: Nettelhorst Elementary');
+  });
+</script>
+<section class="block alt">
+  <div class="wrap">
+    <div class="section-head center">
+      <p class="eyebrow" style="justify-content:center;">Pace groups</p>
+      <h2>Find your group</h2>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <h3>Every pace, 6:00–11:00+</h3>
+        <p>Groups form by pace in roughly 30-second bands, from 6:00/mile up through 11:00/mile and slower. Wherever you fall, there's a group running your pace.</p>
+      </div>
+      <div class="card">
+        <h3>Run 2x2</h3>
+        <p>We run two-by-two on the Lakefront Trail — keeps the group tight and leaves room for cyclists, walkers, and other runners sharing the path.</p>
+      </div>
+      <div class="card">
+        <h3>No one runs alone</h3>
+        <p>However fast or slow, you'll have company. Show up and we'll get you grouped with runners at your pace.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="brand">
+          <svg class="mark" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="30" cy="30" r="28" fill="#3FB6E8"/>
+            <path d="M10,36 Q20,30 30,36 T50,36" stroke="#FFFFFF" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+            <circle cx="30" cy="24" r="9" fill="#C8102E"/>
+          </svg>
+          Lakeview Run Club
+        </div>
+        <p style="max-width:34ch;">A lakefront run club for every pace, every week, rain or shine — based in Lakeview, Chicago.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="schedule.html">Schedule</a></li>
+          <li><a href="events.html">Events</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="blog.html">News &amp; updates</a></li>
+          <li><a href="merch.html">Merch</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Club</h4>
+        <ul>
+          <li><a href="about.html">About us</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Follow along</h4>
+        <div class="social-row">
+          <a href="https://instagram.com/lakeviewrunclub" target="_blank" rel="noopener" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
+          <a href="https://strava.app.link/vZI6VzlKo4b" target="_blank" rel="noopener" aria-label="Strava"><svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M13 2L6 14h4l-2 8 9-13h-4l3-7z"/></svg></a><a href="https://www.facebook.com/groups/lakeviewrunclub" target="_blank" rel="noopener" aria-label="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M14 9h3V5h-3c-2.2 0-4 1.8-4 4v2H7v4h3v7h4v-7h3l1-4h-4V9c0-.6.4-1 1-1z"/></svg></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Lakeview Run Club. Chicago, IL.</span>
+      <span>Nettelhorst Elementary, Lakefront Trail</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/main.js"></script>
+</body>
+</html>
